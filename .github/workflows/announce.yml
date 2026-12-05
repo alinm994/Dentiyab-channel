@@ -1,0 +1,20 @@
+# One-off pinned announcement (announce.py). Only by hand; type SEND to confirm.
+name: announce
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type SEND to post and pin'
+        required: true
+jobs:
+  announce:
+    if: ${{ inputs.confirm == 'SEND' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post and pin
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+        run: python3 announce.py
