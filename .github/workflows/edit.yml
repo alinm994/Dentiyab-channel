@@ -1,0 +1,23 @@
+# Replace the photo and caption of a sent post (edit.py). Only by hand.
+name: edit
+on:
+  workflow_dispatch:
+    inputs:
+      message_id:
+        description: 'Telegram message id'
+        required: true
+      image:
+        description: 'Picture file in this repository'
+        required: true
+        default: tutorial.jpg
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Edit
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+        run: python3 edit.py "${{ inputs.message_id }}" "${{ inputs.image }}"
