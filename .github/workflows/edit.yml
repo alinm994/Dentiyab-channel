@@ -10,6 +10,10 @@ on:
         description: 'Picture file in this repository'
         required: true
         default: tutorial.jpg
+      repin:
+        description: 'Unpin all, then pin only this post (1/0)'
+        required: false
+        default: '0'
 jobs:
   edit:
     runs-on: ubuntu-latest
@@ -20,4 +24,5 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          REPIN: ${{ inputs.repin }}
         run: python3 edit.py "${{ inputs.message_id }}" "${{ inputs.image }}"
