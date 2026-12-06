@@ -37,8 +37,8 @@ def main():
         chat = '@' + chat
     base = f'https://api.telegram.org/bot{token}'
     text = open('announce.txt', encoding='utf-8').read().strip()
-    sent = call(base, 'sendPhoto', {'chat_id': chat, 'caption': text},
-                {'photo': ('invoice.jpg', open('tutorial.jpg', 'rb').read())})
+    sent = call(base, 'sendPhoto', {'chat_id': chat, 'caption': text, 'parse_mode': 'HTML'},
+                {'photo': ('invoice.jpg', open('invoice-promo.jpg', 'rb').read())})
     if not sent.get('ok'):
         sys.exit('NOT sent: ' + str(sent.get('error') or sent.get('description')))
     mid = sent['result']['message_id']
