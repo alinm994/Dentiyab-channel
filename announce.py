@@ -1,5 +1,5 @@
 """One-off channel announcement (owner 2026-12-05: pinned post for «فاکتورت را بده»). Sends announce.txt with
-invoice-example.jpg as one photo post and pins it. Run only by hand (workflow announce.yml)."""
+tutorial.jpg as one photo post and pins it. Run only by hand (workflow announce.yml)."""
 import json
 import os
 import sys
@@ -38,7 +38,7 @@ def main():
     base = f'https://api.telegram.org/bot{token}'
     text = open('announce.txt', encoding='utf-8').read().strip()
     sent = call(base, 'sendPhoto', {'chat_id': chat, 'caption': text},
-                {'photo': ('invoice.jpg', open('invoice-example.jpg', 'rb').read())})
+                {'photo': ('invoice.jpg', open('tutorial.jpg', 'rb').read())})
     if not sent.get('ok'):
         sys.exit('NOT sent: ' + str(sent.get('error') or sent.get('description')))
     mid = sent['result']['message_id']
