@@ -52,6 +52,9 @@ def send(token, chat, text, photo):
         return False, f'{type(exc).__name__} {body}'
 
 
+HOLD = ('2026-12-07-09', '2026-12-07-12', '2026-12-07-16')
+
+
 def slot(post_id):
     """«2026-11-19-09» of «2026-11-19-09-deal»: one post per date and hour."""
     return '-'.join(post_id.split('-')[:4])
@@ -68,6 +71,9 @@ def main(sent_path):
     items = json.loads(get(f'{SITE}/staff/telegram/feed.json{query}')).get('items', [])
     print(len(items), 'due')
     for item in items:
+        if item['id'].startswith(HOLD):   # owner 2026-12-07: no posts today before the 21:00 one
+            print('held by the owner', item['id'])
+            continue
         if item['id'] in sent or any(slot(s) == slot(item['id']) for s in sent):
             print('already sent', item['id'])
             continue
