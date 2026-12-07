@@ -16,14 +16,14 @@ def call(base, method, data, files=None):
             body += f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
         for k, (name, raw) in files.items():
             body += (f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"; filename="{name}"\r\n'
-                     'Content-Type: image/jpeg\r\n\r\n').encode() + raw + b'\r\n'
+                     f'Content-Type: {"video/mp4" if name.endswith(".mp4") else "image/jpeg"}\r\n\r\n').encode() + raw + b'\r\n'
         body += f'--{boundary}--\r\n'.encode()
         req = urllib.request.Request(f'{base}/{method}', data=body,
                                      headers={'Content-Type': f'multipart/form-data; boundary={boundary}'})
     else:
         req = urllib.request.Request(f'{base}/{method}', data=urllib.parse.urlencode(data).encode())
     try:
-        with urllib.request.urlopen(req, timeout=90) as r:
+        with urllib.request.urlopen(req, timeout=180) as r:
             return json.loads(r.read() or b'{}')
     except Exception as exc:                      # never print the token
         return {'ok': False, 'error': f'{type(exc).__name__} ' + getattr(exc, 'read', lambda: b'')()[:300].decode('utf-8', 'replace')}

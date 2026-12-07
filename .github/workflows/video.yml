@@ -1,0 +1,20 @@
+# One-off tutorial video post (video.py, not pinned). Only by hand; type SEND to confirm.
+name: video
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type SEND to post the video'
+        required: true
+jobs:
+  video:
+    if: ${{ inputs.confirm == 'SEND' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post video
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+        run: python3 video.py
