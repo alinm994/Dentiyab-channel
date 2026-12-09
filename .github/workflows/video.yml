@@ -6,6 +6,14 @@ on:
       confirm:
         description: 'Type SEND to post the video'
         required: true
+      item:
+        description: 'Video file name without .mp4 (default: invoice-tutorial)'
+        required: false
+        default: 'invoice-tutorial'
+      seconds:
+        description: 'Video length in seconds'
+        required: false
+        default: '30'
 jobs:
   video:
     if: ${{ inputs.confirm == 'SEND' }}
@@ -17,4 +25,6 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          VIDEO_ITEM: ${{ inputs.item }}
+          VIDEO_SECONDS: ${{ inputs.seconds }}
         run: python3 video.py
